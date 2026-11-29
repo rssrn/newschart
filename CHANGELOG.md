@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.27.2] - 2026-11-29
+
+A MongoDB driver security fix, Spring Boot 4.2, and an accessibility contrast fix.
+
+### Fixed
+- **Story detail header meta text now meets WCAG AA contrast** — axe-core 4.14.1 now composites the header's translucent background correctly and flagged `--text-muted` at 3.03:1; it now uses `--text-secondary`.
+
+### Changed
+- **Spring Boot 4.2.0, Spring AI 2.1.0, gRPC 1.86.0, Guava 33.8.0, Maven 3.10.2** (#134). Testcontainers artifacts move to their 2.x names (`testcontainers-junit-jupiter`, `testcontainers-mongodb`), versioned by the Boot BOM.
+- **Frontend dependency updates** (#135) — including Vite 8.3.8, `@vitejs/plugin-react` 6.3.0, d3-geo 3.1.2, simple-icons 16.38.1, and (dev-only) `@testing-library/jest-dom` 8, Playwright 1.65.1, `@axe-core/playwright` 4.14.1.
+
+### Security
+- **MongoDB Java driver 5.15.0** — CVE-2026-129932 (CVSS 9.1), SRV seedlist host-validation bypass. Boot 4.2.0 still manages 5.13.0, so the `mongodb.version` override stays until Boot manages ≥ 5.15.0.
+
 ## [0.27.1] - 2026-11-21
 
 Retries for unusable model replies, a higher token ceiling, and dependency updates.
