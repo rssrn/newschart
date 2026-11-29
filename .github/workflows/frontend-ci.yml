@@ -29,8 +29,9 @@ jobs:
         uses: actions/setup-node@v7
         with:
           # Pinned rather than 'lts/*' so an LTS rollover can't silently change the test runtime
-          # (Node 26 + jsdom 31 left localStorage undefined in Vitest; see PR #133).
-          node-version: '24'
+          # (the 24 -> 26 move broke localStorage in Vitest; see PR #133 and vitest.config.ts).
+          # Keep in step with the Dockerfile's node image.
+          node-version: '26'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
