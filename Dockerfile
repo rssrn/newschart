@@ -2,7 +2,7 @@
 FROM node:26-alpine AS frontend-build
 WORKDIR /app
 COPY frontend/package*.json frontend/
-RUN cd frontend && npm ci --legacy-peer-deps
+RUN cd frontend && npm ci
 COPY frontend/ frontend/
 RUN cd frontend && npm run build
 
