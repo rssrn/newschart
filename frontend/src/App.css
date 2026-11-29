@@ -1195,7 +1195,9 @@ svg {
 .story-detail-header-meta {
   /* 8px SVG × (100vw/800) */
   font-size: 1vw;
-  color: var(--text-muted);
+  /* --text-secondary, not --text-muted: the header's translucent background over the map
+     left --text-muted at ~3:1 (axe-core 4.14.1 color-contrast, desktop story detail modal). */
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
