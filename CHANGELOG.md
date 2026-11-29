@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.27.3] - 2026-11-29
+
+A Tomcat security fix, a Node 26 build, and a tidy-up of dependency overrides.
+
+### Changed
+- **Node 26 for the frontend build** (CI and the Dockerfile build stage; was Node 22), with jsdom 31. Node 26's built-in `localStorage` shadowed jsdom's in Vitest, so it is disabled in test workers.
+- **Vitest 5**. `legacy-peer-deps` is no longer needed and is gone from `.npmrc`, CI and the Dockerfile. Frontend `overrides` that no audit fix needs any more (brace-expansion, nanoid, browserslist) are dropped, along with the unused `prop-types` and a duplicate `@vitejs/plugin-react`. Testing libraries move to `devDependencies`.
+- **Backend overrides made stale by Spring Boot 4.2.0 are removed**. The Netty (4.2.19) and Tomcat (11.0.25) pins had fallen below Boot's managed 4.2.20 / 11.0.27 and were downgrading them. The Kotlin and Jackson pins now match Boot's own versions, and gRPC is left to Boot's grpc-bom (1.84.1). The logback OWASP suppression is removed now that Boot ships logback 1.6.6.
+
+### Security
+- **Tomcat 11.0.29**: CVE-2026-116830 (CVSSv4 8.7), an HTTP/2 initial-connection resource leak that leads to DoS. It affects all versions up to 11.0.27, including Boot 4.2.0's managed version, so the `tomcat.version` override stays until Boot manages ≥ 11.0.29.
+
 ## [0.27.2] - 2026-11-29
 
 A MongoDB driver security fix, Spring Boot 4.2, and an accessibility contrast fix.
