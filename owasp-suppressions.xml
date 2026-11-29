@@ -13,17 +13,4 @@
         <cve>CVE-2026-14683</cve>
         <cve>CVE-2026-14686</cve>
     </suppress>
-    <!--
-        Not reachable: CVE-2026-104721 / CVE-2026-19880 (CVSS 6.3) are path traversals where an MDC-based
-        discriminator value flows into a nested FileAppender path, i.e. they require a SiftingAppender
-        configuration. This app has no logback.xml and uses Spring Boot's default console logging, with no
-        SiftingAppender or MDC discriminator anywhere. The fix is only in logback 1.6.5 (affected: through
-        1.6.4), a new minor line Spring Boot does not yet manage. Remove once Boot moves to a fixed logback.
-    -->
-    <suppress>
-        <notes>Requires a SiftingAppender with an MDC discriminator; this app has no logback config and uses Boot's default console logging. Fixed only in logback 1.6.5; remove once Boot manages a fixed version.</notes>
-        <packageUrl regex="true">^pkg:maven/ch\.qos\.logback/logback-.*@.*$</packageUrl>
-        <cve>CVE-2026-104721</cve>
-        <cve>CVE-2026-19880</cve>
-    </suppress>
 </suppressions>
