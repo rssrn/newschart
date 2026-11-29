@@ -24,6 +24,9 @@ updates:
         update-types: ["version-update:semver-major"]  # vitest 5 changed its Assertion<R, T> type params;
         # @testing-library/jest-dom's bundled vitest types (and possibly vitest-axe's) still target the
         # old single-param signature, breaking TS builds. Revisit once jest-dom ships updated types.
+      - dependency-name: "jsdom"
+        update-types: ["version-update:semver-major"]  # jsdom 31 on Node 26 left localStorage undefined
+        # in Vitest, failing App and MapChart a11y tests (PR #133). Revisit with a Node 26 repro.
 
   - package-ecosystem: github-actions
     directory: /
