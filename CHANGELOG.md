@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.27.4] - 2027-01-01
+
+Security updates for Tomcat and other dependencies.
+
+### Changed
+- **Spring Boot 4.2.1** (was 4.2.0). It manages Tomcat 11.0.30, so the `tomcat.version` override is removed.
+- **Frontend tooling updates** (#136) — Vite 8.4.0, ESLint 10.16.0, autoprefixer 10.7.1.
+
+### Security
+- **Tomcat 11.0.30**: CVE-2026-138046 (WebDAV constraint bypass) and CVE-2026-136989 (HTTP/2 request/response mix-up), both CVSSv4 9.3. The app enables neither WebDAV nor HTTP/2, so it does not appear to have been exposed.
+- **Netty 4.2.22 and Spring Framework 7.1.1**, via Spring Boot 4.2.1, clear the CVEs reported against the previous versions.
+- **Jackson 2.21.10 / 3.1.10, MongoDB driver 5.16.0, commons-codec 1.23.0, commons-lang3 3.22.0**: overrides, because Boot 4.2.1 still manages affected versions.
+- **cross-spawn 7.1.2, minimatch 11.0.33, semver 6.3.2** (dev-only): clears all open Dependabot alerts.
+- **Known remaining**: okhttp CVE-2026-129482 (CVSSv4 6.3, certificate pinning) has no fixed release. The app's own code does not use pinning.
+
 ## [0.27.3] - 2026-11-29
 
 A Tomcat security fix, a Node 26 build, and a tidy-up of dependency overrides.

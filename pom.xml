@@ -27,7 +27,7 @@
         <url/>
     </scm>
     <properties>
-        <revision>0.27.3</revision>
+        <revision>0.27.4</revision>
         <java.version>21</java.version>
         <!-- Override: Boot 4.1.1 (and 4.1.2) manages MongoDB driver 5.8.1. 5.11.1 fixes CVE-2026-18710 (a credential for
              outbound connectivity logged in cleartext at client init; fixed in 5.9.2), CVE-2026-88032 (reactive CSFLE
