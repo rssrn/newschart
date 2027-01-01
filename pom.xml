@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>uk.rossarnold</groupId>
@@ -29,17 +29,25 @@
     <properties>
         <revision>0.27.3</revision>
         <java.version>21</java.version>
-        <!-- Override: Boot 4.2.0 manages Tomcat 11.0.27, affected by CVE-2026-116830 (HTTP/2 initial-connection
-             resource leak leading to DoS; CVSSv4 8.7; affects 11.0.0-M1 through 11.0.27). Fixed in 11.0.29 (11.0.28
-             was not released). Remove once Boot manages >= 11.0.29. -->
-        <tomcat.version>11.0.29</tomcat.version>
         <!-- Override: Boot 4.1.1 (and 4.1.2) manages MongoDB driver 5.8.1. 5.11.1 fixes CVE-2026-18710 (a credential for
              outbound connectivity logged in cleartext at client init; fixed in 5.9.2), CVE-2026-88032 (reactive CSFLE
              use-after-free) and CVE-2026-88033 (GridFS identifier query injection). The last two are unreachable here
              (sync driver, no CSFLE, no GridFS). None are visible to Dependabot. Raised to 5.15.0 for CVE-2026-129932
-             (CVSS 9.1, SRV seedlist host-validation bypass, JAVA-6347; fixed in 5.15.0). Boot 4.2.0 still manages
-             5.13.0, so remove only once Boot manages >= 5.15.0. -->
-        <mongodb.version>5.15.0</mongodb.version>
+             (CVSS 9.1, SRV seedlist host-validation bypass, JAVA-6347; fixed in 5.15.0). Raised to
+             5.16.0 for CVE-2026-141347 (CVSSv4 6.0, class loading from a document-supplied discriminator when decoding
+             POJOs; fixed in 5.16.0). Boot 4.2.1 still manages 5.13.0, so remove only once Boot manages >= 5.16.0. -->
+        <mongodb.version>5.16.0</mongodb.version>
+        <!-- Override: Boot 4.2.1 manages Jackson 2.21.9 / 3.1.9, both affected by CVE-2026-142547 (property-name hash
+             collision DoS in jackson-core; CVSSv4 8.7). Fixed in 2.21.10 / 3.1.10. Remove once Boot manages at least
+             those versions. -->
+        <jackson-2-bom.version>2.21.10</jackson-2-bom.version>
+        <jackson-bom.version>3.1.10</jackson-bom.version>
+        <!-- Override: Boot 4.2.1 manages commons-codec 1.22.1, affected by CVE-2026-119078 and CVE-2026-124077 (Blake3
+             and Git identifier helpers, neither used here). Remove once Boot manages >= 1.23.0. -->
+        <commons-codec.version>1.23.0</commons-codec.version>
+        <!-- Override: Boot 4.2.1 manages commons-lang3 3.21.0, affected by CVE-2026-159126 (misleading stack traces from
+             ExceptionUtils.getRootCauseStackTrace, not used here). Remove once Boot manages >= 3.22.0. -->
+        <commons-lang3.version>3.22.0</commons-lang3.version>
         <nvd.api.key>${env.NVD_API_KEY}</nvd.api.key>
     </properties>
     <dependencyManagement>
